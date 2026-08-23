@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Resume Analysis Results</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+
+        <div class="result-header">
+
+            <div class="logo">
+                🤖 ResumeAI
+            </div>
+
+            <h1>Your Resume Analysis</h1>
+
+            <p>
+                Here's how your resume compares with the job requirements.
+            </p>
+
+        </div>
+
+
+        <!-- RESUME INFO -->
+
+        <div class="resume-info">
+
+            <div class="resume-icon">
+                📄
+            </div>
+
+            <div>
+                <h3>Analyzed Resume</h3>
+                <p>{{ resume_filename }}</p>
+            </div>
+
+        </div>
+
+
+        <!-- MAIN SCORE DASHBOARD -->
+
+        <div class="dashboard-grid">
+
+            <!-- OVERALL ATS SCORE -->
+
+            <div class="score-card">
+
+                <h2>🎯 Overall ATS Score</h2>
+
+                <div class="score">
+                    {{ ats_results.overall_score }}
+                    <span>/100</span>
+                </div>
+
+                <p>Based on resume structure and content</p>
+
+            </div>
+
+
+            <!-- SKILL MATCH -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    🎯
+                </div>
+
+                <div>
+
+                    <p class="stat-title">
+                        Skill Match
+                    </p>
+
+                    <h2>
+                        {{ match_score }}%
+                    </h2>
+
+                    <p class="stat-subtitle">
+                        {{ matched_skills|length }}
+                        of
+                        {{ job_skills|length }}
+                        required skills matched
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SKILLS ANALYSIS -->
+
+        <div class="skills-highlight-section">
+
+            <div class="skills-section-header">
+
+                <h2>🔍 Skills Analysis</h2>
+
+                <p>
+                    See how your resume matches the job requirements
+                </p>
+
+            </div>
+
+
+            <div class="results-grid">
+
+
+                <!-- MATCHED SKILLS -->
+
+                <div class="card">
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <h2>✅ Matched Skills</h2>
+
+                            <p>
+                                Skills found in your resume
+                            </p>
+
+                        </div>
+
+                        <span class="count-badge">
+                            {{ matched_skills|length }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="skills">
+
+                        {% if matched_skills %}
+
+                            {% for skill in matched_skills %}
+
+                                <span class="skill matched">
+                                    ✓ {{ skill }}
+                                </span>
+
+                            {% endfor %}
+
+                        {% else %}
+
+                            <p>No matching skills found.</p>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+                <!-- MISSING SKILLS -->
+
+                <div class="card">
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <h2>⚠️ Skills to Improve</h2>
+
+                            <p>
+                                Important skills not detected
+                            </p>
+
+                        </div>
+
+                        <span class="count-badge missing-badge">
+                            {{ missing_skills|length }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="skills">
+
+                        {% if missing_skills %}
+
+                            {% for skill in missing_skills %}
+
+                                <span class="skill missing">
+                                    + {{ skill }}
+                                </span>
+
+                            {% endfor %}
+
+                        {% else %}
+
+                            <p>
+                                🎉 Great! No missing skills detected.
+                            </p>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PERSONALIZED RECOMMENDATIONS -->
+
+        <div class="recommendations-card">
+
+            <div class="recommendations-header">
+
+                <div class="recommendation-icon">
+                    💡
+                </div>
+
+                <div>
+
+                    <h2>Personalized Recommendations</h2>
+
+                    <p>
+                        Improve your resume based on the analysis.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            {% if suggestions %}
+
+                <div class="suggestions-list">
+
+                    {% for suggestion in suggestions %}
+
+                        <div class="suggestion-item">
+
+                            <div class="suggestion-check">
+                                ✦
+                            </div>
+
+                            <p>
+                                {{ suggestion }}
+                            </p>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="suggestion-item">
+
+                    <div class="suggestion-check">
+                        🎉
+                    </div>
+
+                    <p>
+                        Your resume looks good based on the current analysis!
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- SCORE BREAKDOWN -->
+
+        <div class="card">
+
+            <h2>📊 ATS Score Breakdown</h2>
+
+
+            <!-- SKILL MATCH -->
+
+            <div class="progress-item">
+
+                <div class="progress-header">
+
+                    <span>Skill Match</span>
+
+                    <span>
+                        {{ ats_results.skill_score }}/40
+                    </span>
+
+                </div>
+
+                <div class="progress-bar">
+
+                    <div class="progress-fill"
+                         style="width: {{ (ats_results.skill_score / 40) * 100 }}%">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RESUME SECTIONS -->
+
+            <div class="progress-item">
+
+                <div class="progress-header">
+
+                    <span>Resume Sections</span>
+
+                    <span>
+                        {{ ats_results.section_score }}/20
+                    </span>
+
+                </div>
+
+                <div class="progress-bar">
+
+                    <div class="progress-fill"
+                         style="width: {{ (ats_results.section_score / 20) * 100 }}%">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RESUME LENGTH -->
+
+            <div class="progress-item">
+
+                <div class="progress-header">
+
+                    <span>Resume Length</span>
+
+                    <span>
+                        {{ ats_results.length_score }}/10
+                    </span>
+
+                </div>
+
+                <div class="progress-bar">
+
+                    <div class="progress-fill"
+                         style="width: {{ (ats_results.length_score / 10) * 100 }}%">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CONTENT QUALITY -->
+
+            <div class="progress-item">
+
+                <div class="progress-header">
+
+                    <span>Content Quality</span>
+
+                    <span>
+                        {{ ats_results.content_score }}/15
+                    </span>
+
+                </div>
+
+                <div class="progress-bar">
+
+                    <div class="progress-fill"
+                         style="width: {{ (ats_results.content_score / 15) * 100 }}%">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CONTACT INFORMATION -->
+
+            <div class="progress-item">
+
+                <div class="progress-header">
+
+                    <span>Contact Information</span>
+
+                    <span>
+                        {{ ats_results.contact_score }}/15
+                    </span>
+
+                </div>
+
+                <div class="progress-bar">
+
+                    <div class="progress-fill"
+                         style="width: {{ (ats_results.contact_score / 15) * 100 }}%">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- JOB REQUIREMENTS -->
+
+        <div class="card">
+
+            <div class="card-heading">
+
+                <div>
+
+                    <h2>💼 Job Requirements</h2>
+
+                    <p>
+                        Skills detected from the job description
+                    </p>
+
+                </div>
+
+                <span class="count-badge">
+                    {{ job_skills|length }}
+                </span>
+
+            </div>
+
+
+            <div class="skills">
+
+                {% if job_skills %}
+
+                    {% for skill in job_skills %}
+
+                        <span class="skill">
+                            {{ skill }}
+                        </span>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <p>
+                        No recognized skills found in the job description.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <!-- QUICK INSIGHTS -->
+
+        <div class="insights-card">
+
+            <h2>💡 Quick Resume Insights</h2>
+
+            <div class="insights-grid">
+
+
+                <!-- WORD COUNT -->
+
+                <div class="insight">
+
+                    <span>📝</span>
+
+                    <div>
+
+                        <h3>
+                            {{ ats_results.word_count }} Words
+                        </h3>
+
+                        <p>
+                            Resume content length detected
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MATCHED SKILLS -->
+
+                <div class="insight">
+
+                    <span>✅</span>
+
+                    <div>
+
+                        <h3>
+                            {{ matched_skills|length }} Skills Matched
+                        </h3>
+
+                        <p>
+                            Relevant skills found
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MISSING SKILLS -->
+
+                <div class="insight">
+
+                    <span>🎯</span>
+
+                    <div>
+
+                        <h3>
+                            {{ missing_skills|length }} Skills Missing
+                        </h3>
+
+                        <p>
+                            Potential areas to improve
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ACTION BUTTONS -->
+
+        <div class="button-container">
+
+            <a href="/improve" class="button">
+                ✨ Improve Resume Bullet
+            </a>
+
+            <a href="/" class="button">
+                ← Analyze Another Resume
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

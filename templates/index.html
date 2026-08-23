@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Resume Analyzer</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Hero Section -->
+        <div class="hero">
+
+            <div class="logo">
+                🤖 ResumeAI
+            </div>
+
+            <h1>
+                Optimize Your Resume with
+                <span>AI-Powered Analysis</span>
+            </h1>
+
+            <p>
+                Upload your resume, add a job description,
+                and discover how well your skills match the role.
+            </p>
+
+        </div>
+
+
+        <!-- Main Form -->
+        <div class="card upload-card">
+
+            <form action="/analyze"
+                  method="POST"
+                  enctype="multipart/form-data">
+
+                <!-- Resume Upload -->
+
+                <div class="section-title">
+                    <div class="icon-box">📄</div>
+
+                    <div>
+                        <h2>Upload Your Resume</h2>
+
+                        <p>
+                            Upload your resume in PDF format
+                        </p>
+                    </div>
+                </div>
+
+
+                <div class="upload-area">
+
+                    <div class="upload-icon">
+                        ☁️
+                    </div>
+
+                    <h3>Select your resume</h3>
+
+                    <p>
+                        PDF format supported
+                    </p>
+
+                    <input
+                        type="file"
+                        name="resume"
+                        accept=".pdf"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Job Description -->
+
+                <div class="section-title job-title">
+
+                    <div class="icon-box">
+                        💼
+                    </div>
+
+                    <div>
+                        <h2>Job Description</h2>
+
+                        <p>
+                            Paste the job description you want
+                            to compare your resume with.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <textarea
+                    name="job_description"
+                    rows="10"
+                    placeholder="Paste the complete job description here..."
+                    required
+                ></textarea>
+
+
+                <!-- Analyze Button -->
+
+                <button type="submit"
+                        class="button analyze-button">
+
+                    ✨ Analyze My Resume
+
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- Features -->
+
+        <div class="features">
+
+            <div class="feature">
+
+                <div class="feature-icon">
+                    🎯
+                </div>
+
+                <h3>ATS Score</h3>
+
+                <p>
+                    Get an explainable ATS-style score
+                    based on your resume.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <div class="feature-icon">
+                    🧠
+                </div>
+
+                <h3>Skill Analysis</h3>
+
+                <p>
+                    Discover which skills match the job
+                    and which skills may be missing.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <div class="feature-icon">
+                    🚀
+                </div>
+
+                <h3>Improve Your Resume</h3>
+
+                <p>
+                    Identify areas you can strengthen
+                    for your target role.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

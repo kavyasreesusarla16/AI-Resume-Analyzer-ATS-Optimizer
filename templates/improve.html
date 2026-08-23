@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Resume Bullet Improver | ResumeAI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- =========================
+             HEADER
+        ========================== -->
+
+        <div class="result-header">
+
+            <div class="logo">
+                🤖 ResumeAI
+            </div>
+
+            <h1>✨ AI Resume Bullet Improver</h1>
+
+            <p>
+                Transform simple resume statements into stronger,
+                clearer, and more professional bullet points.
+            </p>
+
+        </div>
+
+
+        <!-- =========================
+             IMPROVER FORM
+        ========================== -->
+
+        <div class="improver-card">
+
+            <div class="improver-title">
+
+                <div class="improver-icon">
+                    ✨
+                </div>
+
+                <div>
+
+                    <h2>Improve Your Resume Statement</h2>
+
+                    <p>
+                        Enter a project, internship, certification,
+                        or experience description.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <form action="/improve" method="POST">
+
+                <label for="resume_bullet">
+                    Your Resume Statement
+                </label>
+
+                <textarea
+                    id="resume_bullet"
+                    name="resume_bullet"
+                    rows="6"
+                    placeholder="Example: Worked on a student management system using Python..."
+                    required
+                >{{ original_text if original_text else '' }}</textarea>
+
+
+                <button
+                    type="submit"
+                    class="button improve-button">
+
+                    ✨ Improve My Resume Statement
+
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- =========================
+             IMPROVEMENT RESULT
+        ========================== -->
+
+        {% if improved_text %}
+
+        <div class="improvement-result">
+
+            <div class="improvement-result-header">
+
+                <h2>🚀 Your Improved Resume Statement</h2>
+
+                <p>
+                    Compare your original statement with the
+                    improved professional version.
+                </p>
+
+            </div>
+
+
+            <div class="comparison-grid">
+
+
+                <!-- ORIGINAL -->
+
+                <div class="comparison-card original-card">
+
+                    <div class="comparison-title">
+
+                        <div class="comparison-icon">
+                            📝
+                        </div>
+
+                        <div>
+
+                            <h3>Original</h3>
+
+                            <p>
+                                Your original statement
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="comparison-content">
+
+                        {{ original_text }}
+
+                    </div>
+
+                </div>
+
+
+                <!-- IMPROVED -->
+
+                <div class="comparison-card improved-card">
+
+                    <div class="comparison-title">
+
+                        <div class="comparison-icon">
+                            ✨
+                        </div>
+
+                        <div>
+
+                            <h3>AI Improved</h3>
+
+                            <p>
+                                Stronger professional wording
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="comparison-content improved-text">
+
+                        {{ improved_text }}
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- =========================
+             EXAMPLE
+        ========================== -->
+
+        <div class="example-card">
+
+            <h2>💡 Example</h2>
+
+            <div class="example-grid">
+
+
+                <!-- BEFORE -->
+
+                <div>
+
+                    <h3>📝 Before</h3>
+
+                    <p>
+                        Worked on a student management system
+                        using Python.
+                    </p>
+
+                </div>
+
+
+                <div class="arrow">
+                    →
+                </div>
+
+
+                <!-- AFTER -->
+
+                <div>
+
+                    <h3>✨ After</h3>
+
+                    <p>
+                        Developed a student management system
+                        using Python, contributing to an efficient
+                        and scalable solution.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             NAVIGATION
+        ========================== -->
+
+        <div class="button-container">
+
+            <a href="/" class="button">
+
+                ← Back to Resume Analyzer
+
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

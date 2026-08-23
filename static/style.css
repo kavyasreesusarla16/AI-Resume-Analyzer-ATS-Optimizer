@@ -1,0 +1,943 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+/* =========================
+   GLOBAL
+========================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    min-height: 100vh;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #eef2ff, #f8fafc, #e0f2fe);
+    color: #1e293b;
+}
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+h1 {
+    text-align: center;
+    font-size: 2.3rem;
+    margin-bottom: 10px;
+}
+
+h2 {
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+h3 {
+    font-weight: 600;
+}
+
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+    text-align: center;
+    max-width: 750px;
+    margin: 20px auto 40px;
+}
+
+.logo {
+    display: inline-block;
+    padding: 10px 18px;
+    margin-bottom: 20px;
+    border-radius: 50px;
+    background: white;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.08);
+    font-weight: 600;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    line-height: 1.2;
+    margin-bottom: 0;
+}
+
+.hero h1 span {
+    color: #6366f1;
+}
+
+.hero p {
+    margin-top: 18px;
+    color: #64748b;
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+
+/* =========================
+   GENERAL CARDS
+========================= */
+
+.card {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    padding: 25px;
+    margin-top: 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(15, 23, 42, 0.12);
+}
+
+
+/* =========================
+   HOMEPAGE UPLOAD
+========================= */
+
+.upload-card {
+    max-width: 850px;
+    margin: auto;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.section-title p {
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+.icon-box {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    border-radius: 15px;
+    background: #eef2ff;
+}
+
+.upload-area {
+    margin-top: 20px;
+    padding: 35px;
+    text-align: center;
+    border: 2px dashed #a5b4fc;
+    border-radius: 18px;
+    background: #f8faff;
+}
+
+.upload-icon {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.upload-area h3 {
+    margin-bottom: 5px;
+}
+
+.upload-area p {
+    color: #64748b;
+    margin-bottom: 15px;
+}
+
+input[type="file"] {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    background: white;
+    cursor: pointer;
+}
+
+input[type="file"]:focus {
+    outline: none;
+    border-color: #6366f1;
+}
+
+
+/* =========================
+   JOB DESCRIPTION
+========================= */
+
+.job-title {
+    margin-top: 35px;
+}
+
+textarea {
+    width: 100%;
+    margin-top: 20px;
+    padding: 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 15px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    resize: vertical;
+    transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+.button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: white;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(79, 70, 229, 0.3);
+}
+
+.analyze-button,
+.improve-button {
+    width: 100%;
+    font-size: 1.1rem;
+}
+
+
+/* =========================
+   HOMEPAGE FEATURES
+========================= */
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 35px;
+}
+
+.feature {
+    background: rgba(255, 255, 255, 0.8);
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+    transition: transform 0.2s ease;
+}
+
+.feature:hover {
+    transform: translateY(-5px);
+}
+
+.feature-icon {
+    font-size: 2rem;
+    margin-bottom: 12px;
+}
+
+.feature h3 {
+    margin-bottom: 8px;
+}
+
+.feature p {
+    color: #64748b;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+
+/* =========================
+   RESULTS HEADER
+========================= */
+
+.result-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.result-header h1 {
+    margin-top: 15px;
+}
+
+.result-header p {
+    color: #64748b;
+}
+
+
+/* =========================
+   RESUME INFO
+========================= */
+
+.resume-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 22px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.06);
+}
+
+.resume-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    background: #eef2ff;
+    border-radius: 15px;
+}
+
+.resume-info p {
+    color: #64748b;
+    word-break: break-word;
+}
+
+
+/* =========================
+   SCORE DASHBOARD
+========================= */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.score-card {
+    text-align: center;
+    padding: 35px;
+    border-radius: 24px;
+    color: white;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    box-shadow: 0 15px 35px rgba(99, 102, 241, 0.3);
+}
+
+.score {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+.score span {
+    font-size: 1.2rem;
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.stat-icon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    background: #eef2ff;
+    border-radius: 18px;
+}
+
+.stat-title,
+.stat-subtitle {
+    color: #64748b;
+}
+
+.stat-title {
+    font-size: 0.9rem;
+}
+
+.stat-card h2 {
+    font-size: 2rem;
+    margin: 3px 0;
+}
+
+.stat-subtitle {
+    font-size: 0.85rem;
+}
+
+
+/* =========================
+   SKILLS ANALYSIS
+========================= */
+
+.skills-highlight-section {
+    margin-top: 35px;
+}
+
+.skills-section-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.skills-section-header h2 {
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+}
+
+.skills-section-header p {
+    color: #64748b;
+}
+
+.results-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.results-grid .card {
+    min-height: 280px;
+    padding: 30px;
+}
+
+.results-grid .card:first-child {
+    border: 2px solid #86efac;
+    background: linear-gradient(135deg, #f0fdf4, #ffffff);
+}
+
+.results-grid .card:first-child h2 {
+    color: #15803d;
+    font-size: 1.5rem;
+}
+
+.results-grid .card:nth-child(2) {
+    border: 2px solid #fca5a5;
+    background: linear-gradient(135deg, #fff7f7, #ffffff);
+}
+
+.results-grid .card:nth-child(2) h2 {
+    color: #dc2626;
+    font-size: 1.5rem;
+}
+
+
+/* =========================
+   SKILL TAGS
+========================= */
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.skill {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 14px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    background: #e2e8f0;
+}
+
+.results-grid .skill {
+    padding: 10px 16px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: transform 0.2s ease;
+}
+
+.results-grid .skill:hover {
+    transform: scale(1.05);
+}
+
+.matched {
+    background: #bbf7d0;
+    color: #14532d;
+    border: 1px solid #4ade80;
+}
+
+.missing {
+    background: #fecaca;
+    color: #7f1d1d;
+    border: 1px solid #f87171;
+}
+
+
+/* =========================
+   CARD HEADINGS
+========================= */
+
+.card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.card-heading p {
+    color: #64748b;
+    font-size: 0.85rem;
+}
+
+.count-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 48px;
+    height: 48px;
+    padding: 0 10px;
+    background: #e0e7ff;
+    color: #4338ca;
+    border-radius: 50px;
+    font-weight: 600;
+}
+
+.missing-badge {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+
+/* =========================
+   RECOMMENDATIONS
+========================= */
+
+.recommendations-card {
+    margin-top: 25px;
+    padding: 30px;
+    background: linear-gradient(135deg, #fff7ed, #ffffff);
+    border: 2px solid #fed7aa;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.recommendations-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.recommendation-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    background: #ffedd5;
+    border-radius: 16px;
+}
+
+.recommendations-header h2 {
+    margin-bottom: 5px;
+    font-size: 1.4rem;
+}
+
+.recommendations-header p {
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+.suggestions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.suggestion-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid #fed7aa;
+    border-radius: 15px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.suggestion-item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+.suggestion-check {
+    min-width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f97316;
+    color: white;
+    border-radius: 10px;
+}
+
+.suggestion-item p {
+    color: #475569;
+    line-height: 1.6;
+}
+
+
+/* =========================
+   SCORE BREAKDOWN
+========================= */
+
+.progress-item {
+    margin-top: 20px;
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 50px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #6366f1, #8b5cf6);
+    border-radius: 50px;
+    transition: width 0.6s ease;
+}
+
+
+/* =========================
+   QUICK INSIGHTS
+========================= */
+
+.insights-card {
+    margin-top: 20px;
+    padding: 30px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #312e81, #6d28d9);
+    color: white;
+    box-shadow: 0 15px 35px rgba(76, 29, 149, 0.25);
+}
+
+.insights-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.insight {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+}
+
+.insight span {
+    font-size: 1.8rem;
+}
+
+.insight h3 {
+    font-size: 1rem;
+}
+
+.insight p {
+    font-size: 0.8rem;
+    opacity: 0.8;
+    margin-top: 4px;
+}
+
+
+/* =========================
+   BUTTON AREA
+========================= */
+
+.button-container {
+    text-align: center;
+    margin-top: 10px;
+}
+
+
+/* =========================
+   RESUME BULLET IMPROVER
+========================= */
+
+.improver-card {
+    max-width: 850px;
+    margin: 30px auto 0;
+    padding: 35px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 24px;
+    box-shadow: 0 15px 35px rgba(15, 23, 42, 0.08);
+    border: 1px solid #e2e8f0;
+}
+
+.improver-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.improver-icon {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    background: #ede9fe;
+    border-radius: 17px;
+}
+
+.improver-title h2 {
+    margin-bottom: 5px;
+}
+
+.improver-title p {
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+.improver-card label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.improver-card textarea {
+    margin-top: 0;
+    min-height: 150px;
+}
+
+
+/* =========================
+   IMPROVEMENT RESULT
+========================= */
+
+.improvement-result {
+    margin-top: 30px;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 24px;
+    box-shadow: 0 15px 35px rgba(15, 23, 42, 0.08);
+}
+
+.improvement-result-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.improvement-result-header h2 {
+    font-size: 1.6rem;
+    margin-bottom: 8px;
+}
+
+.improvement-result-header p {
+    color: #64748b;
+}
+
+.comparison-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.comparison-card {
+    padding: 25px;
+    border-radius: 20px;
+}
+
+.original-card {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+}
+
+.improved-card {
+    background: linear-gradient(135deg, #eef2ff, #f5f3ff);
+    border: 2px solid #a5b4fc;
+}
+
+.comparison-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.comparison-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    background: white;
+    border-radius: 14px;
+}
+
+.comparison-title h3 {
+    margin-bottom: 3px;
+    font-size: 1.1rem;
+}
+
+.comparison-title p {
+    color: #64748b;
+    font-size: 0.8rem;
+}
+
+.comparison-content {
+    padding: 18px;
+    min-height: 120px;
+    background: white;
+    border-radius: 14px;
+    color: #475569;
+    line-height: 1.7;
+}
+
+.improved-text {
+    font-weight: 500;
+    color: #312e81;
+}
+
+
+/* =========================
+   EXAMPLE CARD
+========================= */
+
+.example-card {
+    max-width: 850px;
+    margin: 25px auto 0;
+    padding: 28px;
+    background: linear-gradient(135deg, #eef2ff, #f5f3ff);
+    border-radius: 22px;
+    border: 1px solid #c7d2fe;
+}
+
+.example-card h2 {
+    margin-bottom: 20px;
+}
+
+.example-grid {
+    display: grid;
+    grid-template-columns: 1fr 50px 1fr;
+    align-items: center;
+    gap: 15px;
+}
+
+.example-grid > div:not(.arrow) {
+    padding: 18px;
+    background: white;
+    border-radius: 15px;
+    min-height: 120px;
+}
+
+.example-grid h3 {
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+}
+
+.example-grid p {
+    color: #64748b;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.arrow {
+    text-align: center;
+    font-size: 2rem;
+    color: #6366f1;
+}
+
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 700px) {
+
+    body {
+        padding: 20px 12px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .features,
+    .dashboard-grid,
+    .results-grid,
+    .insights-grid,
+    .comparison-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .score {
+        font-size: 2.7rem;
+    }
+
+    .card,
+    .score-card,
+    .improver-card,
+    .recommendations-card,
+    .improvement-result {
+        padding: 20px;
+    }
+
+    .upload-area {
+        padding: 25px 15px;
+    }
+
+    .results-grid .card {
+        min-height: auto;
+        padding: 25px;
+    }
+
+    .recommendations-header {
+        align-items: flex-start;
+    }
+
+    .example-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .arrow {
+        transform: rotate(90deg);
+    }
+
+    .stat-card {
+        padding: 22px;
+    }
+}
